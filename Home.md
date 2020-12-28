@@ -85,3 +85,157 @@ namespace EasyIoTHubClient
 
 ![Device Twin](https://github.com/alonf/IoTHubClientGenerator/blob/master/Wiki/Images/DeviceTwinBatteryLevel.png?raw=true)
 
+
+1. You start to feel how easy it is to use the source code generator. Let&#39;s add some more magic!
+2. Add more code and have this program:
+
+```
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+using IoTHubClientGeneratorSDK;
+namespace EasyIoTHubClient
+{
+    [IoTHub(GeneratedSendMethodName = "SendAsync")]
+    partialclassIoTDemo
+    {
+        [Reported("BatteryLevel")]
+        privatestring _batteryLevel;
+
+        [Desired]
+        private int ReportingFrequencyInHz { get; set; } = 1;
+
+        static async Task Main(string[] args)
+        {
+            var iotDemo = new IoTDemo();
+            await iotDemo.InitIoTHubClientAsync();
+
+            iotDemo.BatteryLevel = "100%";
+
+            await iotDemo.SendDataAsync();
+        }
+
+        private async Task SendDataAsync()
+        {
+            for (int i = 1000; i >= 0; --i)
+            {
+                BatteryLevel = $"{i%100}%";
+                await SendAsync($"{{\"data\":\"{i}\"", i.ToString(), new CancellationToken());
+
+                await Task.Delay(TimeSpan.FromMilliseconds(1000.0 / ReportingFrequencyInHz));
+             }
+        }
+    }
+}
+
+1. The [IoTHub] attribute has now a parameter: [IoTHub(GeneratedSendMethodName = &quot;SendAsync&quot;)]. The GenerateSendMethodName instruct the code generator to create a send function us.
+2. The [Desired] privateint ReportingFrequencyInHz { get; set; } = 1;is a property of type int that gets the value from the IoT Hub device twin.
+3. SendDataAsync set the BatteryLevel property with a value that is reflected in the device twin in the cloud. The method also sends JSON information to the telemetry channel of the IoT Hub. The cloud controls the sending frequency by setting the ReportingFrequencyInHz desired property
+4. Run the code. You can use the Portal or Azure IoT Explorer to see the results: [https://docs.microsoft.com/en-us/azure/iot-pnp/howto-use-iot-explorer](https://docs.microsoft.com/en-us/azure/iot-pnp/howto-use-iot-explorer)
+
+![](RackMultipart20201228-4-1lm02ek_html_7c8f4d90ddb08ef0.png)
+
+1. Add the ReportingFrequencyInHz property to the device twin&#39;s desired section and set the value to be 10 while the program is running. Change to a higher number and see that the telemetry is coming at a much faster rate.
+2. Add the following code:
+
+[C2DMessage(AutoComplete = true)]
+
+privatevoid Cloud2DeviceMessage(Message receivedMessage)
+
+{
+
+string messageData = Encoding.ASCII.GetString(receivedMessage.GetBytes());
+
+Console.WriteLine($&quot;Received message: [{messageData}]&quot;);
+
+}
+
+1. Compile and run. Send a command to the device, you can use the Azure IoT Explorer:
+
+![](RackMultipart20201228-4-1lm02ek_html_c226d6b099fd85a2.png)
+
+The result:
+
+![](RackMultipart20201228-4-1lm02ek_html_43ae838cea904287.png)
+
+1. Add the following method:
+
+[DirectMethod]
+
+private Task\&lt;MethodResponse\&gt;EchoAsync(MethodRequest request)
+
+{
+
+var response = new MethodResponse(request.Data, 200);
+
+return Task.FromResult(response);
+
+}
+
+1. Use the IoT Explorer to call this method:
+
+![](RackMultipart20201228-4-1lm02ek_html_908e584d08299e9e.png)
+
+1. Add the following lines of code:
+
+[ConnectionStatus]
+
+private (ConnectionStatus Status, ConnectionStatusChangeReason Reason) DeviceConnectionStatus { get; set; }
+
+[IoTHubDeviceStatusChangesHandler]
+
+privatevoid StatusChangesHandler(ConnectionStatus status, ConnectionStatusChangeReason reason)
+
+{
+
+Console.WriteLine($&quot;Connection status changed: status={status}, reason={reason}&quot;);
+
+Console.WriteLine($&quot;Connection status property: status={DeviceConnectionStatus.Status}, reason={DeviceConnectionStatus.Reason}&quot;);
+
+}
+
+1. Change the SendDataAsync code to close the connection:
+
+privateasync Task SendDataAsync()
+
+{
+
+for (int i = 1000; i \&gt;= 0; --i)
+
+{
+
+if (i == 990)
+
+DeviceClient.Dispose();
+
+BatteryLevel = $&quot;{i % 100}%&quot;;
+
+await SendAsync($&quot;{{\&quot;data\&quot;:\&quot;{i}\&quot;&quot;, i.ToString(), new CancellationToken());
+
+await Task.Delay(TimeSpan.FromMilliseconds(1000.0 / ReportingFrequencyInHz));
+
+}
+
+}
+
+1. Run and see the result:
+
+![](RackMultipart20201228-4-1lm02ek_html_99193653c1dbf4e4.png)
+
+1. To handle the errors, add these lines of code:
+
+[IoTHubErrorHandler]
+
+void IoTHubErrorHandler(string errorMessage, Exception exception)
+
+{
+
+Console.WriteLine($&quot;{errorMessage}, Exception: {exception.Message}&quot;);
+
+}
+
+1. Run the program
+
+![](RackMultipart20201228-4-1lm02ek_html_80046d18fc2aab09.png)
+
+1. This concludes the basics of the IoT Hub C# Device Client generation. You might want to explore advanced features, such as the ability to define the connection strategy to the IoT Hub using the [Device] or [Dps\*] attributes.
