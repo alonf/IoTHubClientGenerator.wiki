@@ -127,10 +127,10 @@ namespace EasyIoTHubClient
         }
     }
 }
-
-1. The [IoTHub] attribute has now a parameter: [IoTHub(GeneratedSendMethodName = &quot;SendAsync&quot;)]. The GenerateSendMethodName instruct the code generator to create a send function us.
-2. The [Desired] privateint ReportingFrequencyInHz { get; set; } = 1;is a property of type int that gets the value from the IoT Hub device twin.
-3. SendDataAsync set the BatteryLevel property with a value that is reflected in the device twin in the cloud. The method also sends JSON information to the telemetry channel of the IoT Hub. The cloud controls the sending frequency by setting the ReportingFrequencyInHz desired property
+```
+1. The ```[IoTHub]``` attribute has now a parameter: ```[IoTHub(GeneratedSendMethodName = "SendAsync")]``` The ```GenerateSendMethodName``` instructs the code generator to create a send function us.
+2. The ```[Desired] private int ReportingFrequencyInHz { get; set; } = 1;``` is a property of type ```int``` that gets the value from the IoT Hub device twin.
+3. ```SendDataAsync``` sets the ```BatteryLevel``` property with a value that is reflected in the device twin in the cloud. The method also sends JSON information to the telemetry channel of the IoT Hub. The cloud controls the sending frequency by setting the ```ReportingFrequencyInHz``` desired property
 4. Run the code. You can use the Portal or Azure IoT Explorer to see the results: [https://docs.microsoft.com/en-us/azure/iot-pnp/howto-use-iot-explorer](https://docs.microsoft.com/en-us/azure/iot-pnp/howto-use-iot-explorer)
 
 ![](RackMultipart20201228-4-1lm02ek_html_7c8f4d90ddb08ef0.png)
