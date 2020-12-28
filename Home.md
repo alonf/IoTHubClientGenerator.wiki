@@ -38,9 +38,8 @@ The easiest way to learn how to use the code generation tool is to try it. The f
 2. Add: ```using System.Threading.Tasks;```
 
 
-3. Make Main, an async method:
+3. Make Main, an ```async``` method:
 ```static async Task Main(string[] args)```
-
 
 4. Add the following lines: to the ```IoTDemo``` class at the beginning:
 
@@ -50,13 +49,16 @@ The easiest way to learn how to use the code generation tool is to try it. The f
 
 1. Add to Main the following lines:
 
-```var iotDemo = new IoTDemo();
+```
+var iotDemo = new IoTDemo();
 await iotDemo.InitIoTHubClientAsync();
-iotDemo.BatteryLevel = "100%";```
+iotDemo.BatteryLevel = "100%";
+```
 
 1. The program should look like this:
 
-```using System;
+```
+using System;
 using System.Threading.Tasks;
 using IoTHubClientGeneratorSDK;
 
@@ -75,12 +77,11 @@ namespace EasyIoTHubClient
             iotDemo.BatteryLevel = "100%";
         }
     }
-}```
+}
+```
 
 1. Let&#39;s try the program.
 2. After executing the code, go to the Azure Portal and see the device twin. Can you see the Battery Level Property?
 
 ![Device Twin](https://github.com/alonf/IoTHubClientGenerator/blob/master/Wiki/Images/DeviceTwinBatteryLevel.png?raw=true)
 
-  1.
-  2.
