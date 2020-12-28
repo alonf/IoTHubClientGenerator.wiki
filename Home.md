@@ -133,91 +133,74 @@ namespace EasyIoTHubClient
 3. ```SendDataAsync``` sets the ```BatteryLevel``` property with a value that is reflected in the device twin in the cloud. The method also sends JSON information to the telemetry channel of the IoT Hub. The cloud controls the sending frequency by setting the ```ReportingFrequencyInHz``` desired property
 4. Run the code. You can use the Portal or Azure IoT Explorer to see the results: [https://docs.microsoft.com/en-us/azure/iot-pnp/howto-use-iot-explorer](https://docs.microsoft.com/en-us/azure/iot-pnp/howto-use-iot-explorer)
 
-![](RackMultipart20201228-4-1lm02ek_html_7c8f4d90ddb08ef0.png)
+![Telemetry](https://github.com/alonf/IoTHubClientGenerator/blob/master/Wiki/Images/Telemetry.png?raw=true)
 
-1. Add the ReportingFrequencyInHz property to the device twin&#39;s desired section and set the value to be 10 while the program is running. Change to a higher number and see that the telemetry is coming at a much faster rate.
+1. Add the ```ReportingFrequencyInHz``` property to the device twin's desired section and set the value to be 10 while the program is running. Change to a higher number and see that the telemetry is coming at a much faster rate.
 2. Add the following code:
 
+```
 [C2DMessage(AutoComplete = true)]
-
-privatevoid Cloud2DeviceMessage(Message receivedMessage)
-
+private void Cloud2DeviceMessage(Message receivedMessage)
 {
-
-string messageData = Encoding.ASCII.GetString(receivedMessage.GetBytes());
-
-Console.WriteLine($&quot;Received message: [{messageData}]&quot;);
-
+    string messageData = Encoding.ASCII.GetString(receivedMessage.GetBytes());
+    Console.WriteLine($"Received message: [{messageData}]");
 }
+```
 
 1. Compile and run. Send a command to the device, you can use the Azure IoT Explorer:
 
-![](RackMultipart20201228-4-1lm02ek_html_c226d6b099fd85a2.png)
+![Cloud to device message](https://github.com/alonf/IoTHubClientGenerator/blob/master/Wiki/Images/Cloud2DeviceMessage.png?raw=true)
 
 The result:
 
-![](RackMultipart20201228-4-1lm02ek_html_43ae838cea904287.png)
+![Cloud to device message result](https://github.com/alonf/IoTHubClientGenerator/blob/master/Wiki/Images/Cloud2DeviceMessageResult.png?raw=true)
 
 1. Add the following method:
 
+```
 [DirectMethod]
-
-private Task\&lt;MethodResponse\&gt;EchoAsync(MethodRequest request)
-
+private Task<MethodResponse> EchoAsync(MethodRequest request)
 {
-
-var response = new MethodResponse(request.Data, 200);
-
-return Task.FromResult(response);
-
+    var response = new MethodResponse(request.Data, 200);
+    return Task.FromResult(response);
 }
-
+```
 1. Use the IoT Explorer to call this method:
 
-![](RackMultipart20201228-4-1lm02ek_html_908e584d08299e9e.png)
+![Direct Method](https://github.com/alonf/IoTHubClientGenerator/blob/master/Wiki/Images/DirectMethod.png?raw=true)
 
 1. Add the following lines of code:
 
+```
 [ConnectionStatus]
-
 private (ConnectionStatus Status, ConnectionStatusChangeReason Reason) DeviceConnectionStatus { get; set; }
 
 [IoTHubDeviceStatusChangesHandler]
-
-privatevoid StatusChangesHandler(ConnectionStatus status, ConnectionStatusChangeReason reason)
-
+private void StatusChangesHandler(ConnectionStatus status, ConnectionStatusChangeReason reason)
 {
-
-Console.WriteLine($&quot;Connection status changed: status={status}, reason={reason}&quot;);
-
-Console.WriteLine($&quot;Connection status property: status={DeviceConnectionStatus.Status}, reason={DeviceConnectionStatus.Reason}&quot;);
-
+    Console.WriteLine($"Connection status changed: status={status}, reason={reason}");
+    Console.WriteLine($"Connection status property: status={DeviceConnectionStatus.Status}, reason={DeviceConnectionStatus.Reason}");
 }
+```
 
-1. Change the SendDataAsync code to close the connection:
+1. Change the ```SendDataAsync``` code to close the connection after some iterations:
 
-privateasync Task SendDataAsync()
-
+```
+private async Task SendDataAsync()
 {
+    for (int i = 1000; I <= 0; --i)
+    {
+        if (i == 990)
+            DeviceClient.Dispose();
 
-for (int i = 1000; i \&gt;= 0; --i)
+        BatteryLevel = $"{i % 100}%";
 
-{
+        await SendAsync($"{{\"data\":\"{i}\"", i.ToString(), new CancellationToken());
 
-if (i == 990)
-
-DeviceClient.Dispose();
-
-BatteryLevel = $&quot;{i % 100}%&quot;;
-
-await SendAsync($&quot;{{\&quot;data\&quot;:\&quot;{i}\&quot;&quot;, i.ToString(), new CancellationToken());
-
-await Task.Delay(TimeSpan.FromMilliseconds(1000.0 / ReportingFrequencyInHz));
-
+        await Task.Delay(TimeSpan.FromMilliseconds(1000.0 / ReportingFrequencyInHz));
+    }
 }
-
-}
-
+```
 1. Run and see the result:
 
 ![](RackMultipart20201228-4-1lm02ek_html_99193653c1dbf4e4.png)
