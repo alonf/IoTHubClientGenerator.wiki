@@ -203,22 +203,20 @@ private async Task SendDataAsync()
 ```
 1. Run and see the result:
 
-![](RackMultipart20201228-4-1lm02ek_html_99193653c1dbf4e4.png)
+![Status method and property](https://github.com/alonf/IoTHubClientGenerator/blob/master/Wiki/Images/Status%20method%20and%20property.png?raw=true)
 
 1. To handle the errors, add these lines of code:
 
+```
 [IoTHubErrorHandler]
-
 void IoTHubErrorHandler(string errorMessage, Exception exception)
-
 {
-
-Console.WriteLine($&quot;{errorMessage}, Exception: {exception.Message}&quot;);
-
+    Console.WriteLine($"{errorMessage}, Exception: {exception.Message}");
 }
+```
 
 1. Run the program
 
-![](RackMultipart20201228-4-1lm02ek_html_80046d18fc2aab09.png)
+![Handling errors](https://github.com/alonf/IoTHubClientGenerator/blob/master/Wiki/Images/Handling%20Errors.png?raw=true)
 
-1. This concludes the basics of the IoT Hub C# Device Client generation. You might want to explore advanced features, such as the ability to define the connection strategy to the IoT Hub using the [Device] or [Dps\*] attributes.
+1. This concludes the basics of the IoT Hub C# Device Client generation. You might want to explore advanced features, such as the ability to define the connection strategy to the IoT Hub using the ```[Device]``` or ```[Dps*]``` attributes.
