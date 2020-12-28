@@ -9,7 +9,7 @@ The main benefit of using this library and tool is to save writing boilerplate c
 The easiest way to learn how to use the code generation tool is to try it. The following section demonstrates that. I encourage you to start Visual Studio or JetBrain Rider and ride with me.
 
 1. Make sure you have the latest version of Visual Studio or JetBrain Rider.
-2. Start a new project, choose a .NET Core console application. You should give it a name.
+1. Start a new project, choose a .NET Core console application. You should give it a name.
 
 ![Create new project](https://github.com/alonf/IoTHubClientGenerator/blob/master/Wiki/Images/CreateNewProject.png?raw=true)
 
