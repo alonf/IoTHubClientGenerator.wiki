@@ -16,19 +16,19 @@ The easiest way to learn how to use the code generation tool is to try it. The f
 ![Configure your new project](https://github.com/alonf/IoTHubClientGenerator/blob/master/Wiki/Images/ConfigureYourProject.png?raw=true)
 
 1. Once you have Visual Studio with the standard console app, right-click on the dependency tree item in the Solution Explorer, and choose &quot;Manage Nuget Packages…&quot;
-2. Browse for AzureIoTHubClientGenerator and install it:
+1. Browse for AzureIoTHubClientGenerator and install it:
 
 ![Manage NuGet Packages...](https://github.com/alonf/IoTHubClientGenerator/blob/master/Wiki/Images/ManageNugetPackages.png?raw=true)
 
 1. Change the name of the class from Program to ```IoTDemo``` and decorate the class with the ```[IoTHub]``` attribute
-  1. Add ```using IoTHubClientGeneratorSDK;```
+  2. Add ```using IoTHubClientGeneratorSDK;```
   2. Make the ```IoTDemo``` class a ```partial``` class
-2. Go to the Azure Portal, Create an IoT Hub and a Device and copy the primary connection string of that device
+1. Go to the Azure Portal, Create an IoT Hub and a Device and copy the primary connection string of that device
   1. For more information, read: [https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-csharp-csharp-device-management-get-started](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-csharp-csharp-device-management-get-started)
-3. Right-click on the EasyIoTHubClient project in the Solution Explorer and choose &quot;Properties&quot;
+1. Right-click on the EasyIoTHubClient project in the Solution Explorer and choose &quot;Properties&quot;
   1. Go to the Debug section and add an environment variable:
     1. Name: ConnectionString
-    2. Value: paste the primary key
+    1. Value: paste the primary key
 
 ![Edit environment variables](https://github.com/alonf/IoTHubClientGenerator/blob/master/Wiki/Images/EditEnvironmentVariables.png?raw=true)
 
